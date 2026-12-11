@@ -16,6 +16,8 @@ uv run --python 3.12 --with-requirements requirements.txt -m scripts.reproduce -
 
 `--quick` 每组只训练 1 轮，跑完打开 `.cache/quick/inspection.html` 可用左右键查看原图、镜像判断和 FCN 动作。去掉 `--quick` 即执行完整训练，页面生成在 `.cache/run/inspection.html`，参考产物保存在 `results/`。如需通过 OpenRouter 实时请求视觉模型，见[视觉接口说明](docs/vision.md)。
 
+另一个实验保留了表中已有的视觉反馈，直接让 Jev 选动作。见[用 Jev 替换最后的 FCN，逐行核对 10,000 个动作标签](docs/jev-actions.md)。
+
 ## 换掉视觉模型，动作会变吗？
 
 作者用 Gemini 判断深度图中哪边更空。我们分别让 Jev 和 DeepSeek 做这一步，**保留原版 FCN 和作者训练好的权重**。

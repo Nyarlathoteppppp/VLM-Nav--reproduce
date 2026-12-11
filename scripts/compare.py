@@ -66,8 +66,7 @@ def request(name, image):
     }
 
 
-def ask(name, image, key):
-    endpoint, payload = request(name, image)
+def post_openrouter(endpoint, payload, key):
     # Keep credentials off the command line and exclude request IDs from exported results.
     with tempfile.TemporaryDirectory() as tmp:
         body = Path(tmp) / "body.json"
@@ -84,10 +83,16 @@ def ask(name, image, key):
         error = response.stderr.strip()
         if response.stdout.startswith("{"):
             error = json.loads(response.stdout).get("error", {}).get("message", error)
-        raise RuntimeError(f"{name} request failed: {error}")
+        raise RuntimeError(f"{payload['model']} request failed: {error}")
     data = json.loads(response.stdout)
     if "error" in data:
         raise RuntimeError(data["error"]["message"])
+    return data, elapsed
+
+
+def ask(name, image, key):
+    endpoint, payload = request(name, image)
+    data, elapsed = post_openrouter(endpoint, payload, key)
     usage = data["usage"]
     result = {"model": data["model"], "seconds": elapsed, "cost_usd": usage.get("cost")}
     if name == "jev":

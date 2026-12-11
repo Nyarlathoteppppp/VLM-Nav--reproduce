@@ -1,0 +1,166 @@
+{
+  "scope": "Zero-shot action classification on the public training table, recorded VLM feedback retained.",
+  "models": {
+    "typesafe/jev-1.14-20261014": 746
+  },
+  "rows": 10000,
+  "distinct_inputs": 746,
+  "action_order": [
+    "forward",
+    "yaw_left",
+    "yaw_right"
+  ],
+  "confusion_layout": "rows = recorded action, columns = predicted action",
+  "recorded_counts": [
+    6060,
+    1995,
+    1945
+  ],
+  "predicted_counts": [
+    2413,
+    3666,
+    3921
+  ],
+  "jev": {
+    "correct": 4236,
+    "accuracy": 0.4236,
+    "macro_f1": 0.4114386472127893,
+    "confusion": [
+      [
+        2108,
+        2155,
+        1797
+      ],
+      [
+        185,
+        907,
+        903
+      ],
+      [
+        120,
+        604,
+        1221
+      ]
+    ]
+  },
+  "always_forward": {
+    "correct": 6060,
+    "accuracy": 0.606,
+    "macro_f1": 0.25155666251556663,
+    "confusion": [
+      [
+        6060,
+        0,
+        0
+      ],
+      [
+        1995,
+        0,
+        0
+      ],
+      [
+        1945,
+        0,
+        0
+      ]
+    ]
+  },
+  "by_recorded_feedback": {
+    "none": {
+      "rows": 5046,
+      "correct": 2526
+    },
+    "left": {
+      "rows": 1640,
+      "correct": 420
+    },
+    "right": {
+      "rows": 1619,
+      "correct": 677
+    },
+    "both": {
+      "rows": 1695,
+      "correct": 613
+    }
+  },
+  "state10_validation": {
+    "runs": [
+      {
+        "seed": 42,
+        "rows": 1793,
+        "correct": 750,
+        "accuracy": 0.4182933630786392,
+        "macro_f1": 0.3971179579030097,
+        "confusion": [
+          [
+            390,
+            418,
+            323
+          ],
+          [
+            1,
+            239,
+            118
+          ],
+          [
+            33,
+            150,
+            121
+          ]
+        ]
+      },
+      {
+        "seed": 43,
+        "rows": 1816,
+        "correct": 763,
+        "accuracy": 0.42015418502202645,
+        "macro_f1": 0.37895463909497473,
+        "confusion": [
+          [
+            512,
+            559,
+            146
+          ],
+          [
+            19,
+            131,
+            149
+          ],
+          [
+            75,
+            105,
+            120
+          ]
+        ]
+      },
+      {
+        "seed": 44,
+        "rows": 2259,
+        "correct": 1182,
+        "accuracy": 0.5232403718459495,
+        "macro_f1": 0.4906768059536109,
+        "confusion": [
+          [
+            598,
+            413,
+            332
+          ],
+          [
+            33,
+            150,
+            158
+          ],
+          [
+            75,
+            66,
+            434
+          ]
+        ]
+      }
+    ],
+    "mean_accuracy": 0.4538959733155384,
+    "std": 0.04903977888907883
+  },
+  "median_request_seconds": 0.6884999999999999,
+  "reported_cost_usd": 0.013986546
+}
