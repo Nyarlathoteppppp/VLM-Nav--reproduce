@@ -53,3 +53,55 @@ class JevActionTests(unittest.TestCase):
         self.assertEqual(result["always_forward"]["correct"], 6060)
         self.assertEqual(sum(row["rows"] for row in result["by_recorded_feedback"].values()), 10000)
         remote.assert_not_called()
+
+    def test_prompts_are_paired_and_caches_are_separate(self):
+        plain = json.loads(ANSWERS.read_text())
+        guided = json.loads(Path("results/jev_rules_answers.json").read_text())
+        self.assertEqual(guided["setup"], experiment.RULES)
+        self.assertEqual(set(plain["responses"]), set(guided["responses"]))
+        for key, answer in guided["responses"].items():
+            bits = list(map(int, key))
+            original = experiment.payload(bits)
+            with_rules = experiment.payload(bits, experiment.RULES)
+            self.assertEqual(original["state"], with_rules["state"])
+            self.assertEqual(original["model"], with_rules["model"])
+            self.assertEqual(answer["model"], plain["responses"][key]["model"])
+            self.assertEqual(tuple(with_rules["questions"]["action"]["criteria"]), nav.ACTIONS)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cache.json"
+            path.write_text(json.dumps({"setup": experiment.SETUP, "responses": {}}))
+            with self.assertRaisesRegex(ValueError, "different experiment"):
+                experiment.collect([], path, "unused", workers=1, setup=experiment.RULES)
+
+    @unittest.skipUnless((ROOT / "config.ini").exists(), "fetch upstream first")
+    def test_rule_criteria_cover_the_same_states_as_author_code(self):
+        import math
+        x, _, yaw = nav.load_table(ROOT)
+        for bits, row in zip(x.int().tolist(), nav.read_rows(ROOT), strict=True):
+            # The text options are mutually exclusive. This check never supplies a prediction.
+            right, large, l, fl, front, fr, r, _, left_only, right_only, both, _, pl, pr = bits
+            left_turn = not pr and (
+                (front and (left_only or (both and not right))) or
+                (not front and large and not right and not l and not fl))
+            right_turn = not pl and (
+                (front and (right_only or (both and right))) or
+                (not front and large and right and not r and not fr))
+            self.assertFalse(left_turn and right_turn)
+            self.assertEqual(1 if left_turn else 2 if right_turn else 0,
+                             nav.rule_based(row, math.radians(yaw)))
+
+    @unittest.skipUnless((ROOT / "config.ini").exists(), "fetch upstream first")
+    @patch("scripts.jev_actions.post_openrouter", side_effect=AssertionError("offline only"))
+    @patch("sys.argv", ["jev_actions", "--rules"])
+    @patch("builtins.print")
+    def test_saved_rule_run(self, output, remote):
+        experiment.main()
+        remote.assert_not_called()
+        report = json.loads(output.call_args.args[0])
+        self.assertEqual(report, json.loads(Path("results/jev_rules_actions.json").read_text()))
+        self.assertEqual(report["jev"]["confusion"],
+                         [[5941, 48, 71], [64, 1931, 0], [1, 0, 1944]])
+        paired = report["paired"]
+        self.assertEqual(4236 + paired["wrong_to_correct"] - paired["correct_to_wrong"], 9816)
+        self.assertEqual(paired["disagreements_with_executable_rule"], 181)
+        self.assertEqual(len(paired["disagreement_rows_by_state"]), 12)

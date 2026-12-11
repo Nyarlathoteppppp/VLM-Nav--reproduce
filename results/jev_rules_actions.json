@@ -1,0 +1,190 @@
+{
+  "scope": "Zero-shot Jev with explicit policy, original visual feedback retained.",
+  "models": {
+    "typesafe/jev-1.14-20261014": 746
+  },
+  "rows": 10000,
+  "distinct_inputs": 746,
+  "action_order": [
+    "forward",
+    "yaw_left",
+    "yaw_right"
+  ],
+  "confusion_layout": "rows = recorded action, columns = predicted action",
+  "recorded_counts": [
+    6060,
+    1995,
+    1945
+  ],
+  "predicted_counts": [
+    6006,
+    1979,
+    2015
+  ],
+  "jev": {
+    "correct": 9816,
+    "accuracy": 0.9816,
+    "macro_f1": 0.979461843260723,
+    "confusion": [
+      [
+        5941,
+        48,
+        71
+      ],
+      [
+        64,
+        1931,
+        0
+      ],
+      [
+        1,
+        0,
+        1944
+      ]
+    ]
+  },
+  "always_forward": {
+    "correct": 6060,
+    "accuracy": 0.606,
+    "macro_f1": 0.25155666251556663,
+    "confusion": [
+      [
+        6060,
+        0,
+        0
+      ],
+      [
+        1995,
+        0,
+        0
+      ],
+      [
+        1945,
+        0,
+        0
+      ]
+    ]
+  },
+  "by_recorded_feedback": {
+    "none": {
+      "rows": 5046,
+      "correct": 4956
+    },
+    "left": {
+      "rows": 1640,
+      "correct": 1578
+    },
+    "right": {
+      "rows": 1619,
+      "correct": 1619
+    },
+    "both": {
+      "rows": 1695,
+      "correct": 1663
+    }
+  },
+  "state10_validation": {
+    "runs": [
+      {
+        "seed": 42,
+        "rows": 1793,
+        "correct": 1776,
+        "accuracy": 0.9905186837702176,
+        "macro_f1": 0.9892835937166051,
+        "confusion": [
+          [
+            1129,
+            0,
+            2
+          ],
+          [
+            15,
+            343,
+            0
+          ],
+          [
+            0,
+            0,
+            304
+          ]
+        ]
+      },
+      {
+        "seed": 43,
+        "rows": 1816,
+        "correct": 1796,
+        "accuracy": 0.9889867841409692,
+        "macro_f1": 0.9857493215417429,
+        "confusion": [
+          [
+            1217,
+            0,
+            0
+          ],
+          [
+            20,
+            279,
+            0
+          ],
+          [
+            0,
+            0,
+            300
+          ]
+        ]
+      },
+      {
+        "seed": 44,
+        "rows": 2259,
+        "correct": 2163,
+        "accuracy": 0.9575033200531209,
+        "macro_f1": 0.9509254634757999,
+        "confusion": [
+          [
+            1290,
+            0,
+            53
+          ],
+          [
+            43,
+            298,
+            0
+          ],
+          [
+            0,
+            0,
+            575
+          ]
+        ]
+      }
+    ],
+    "mean_accuracy": 0.9790029293214358,
+    "std": 0.015215377706697147
+  },
+  "median_request_seconds": 0.6145,
+  "reported_cost_usd": 0.023480142,
+  "paired": {
+    "baseline": "Published goal-only Jev responses, same states and row weights",
+    "wrong_to_correct": 5592,
+    "correct_to_wrong": 12,
+    "both_correct": 4224,
+    "both_wrong": 172,
+    "rule_matches_labels": 9997,
+    "disagreements_with_executable_rule": 181,
+    "immediate_reversals": 87,
+    "disagreement_rows_by_state": {
+      "01000011000001": 48,
+      "11110001000010": 39,
+      "11111010100100": 22,
+      "01111010100100": 20,
+      "01111000001001": 18,
+      "01111010001001": 12,
+      "11011010100100": 11,
+      "10101000100100": 3,
+      "10011100100100": 3,
+      "10111100100100": 2,
+      "00111000001001": 2,
+      "10001110100100": 1
+    }
+  }
+}

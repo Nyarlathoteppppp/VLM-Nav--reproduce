@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -31,6 +32,46 @@ SETUP = {
 }
 
 
+# Translate selectActionRuleBased into one fixed question for every state.
+# The CSV has no angle exactly at 25 degrees, so its >= bit also represents >.
+RULES = {
+    **SETUP,
+    "instructions": (
+        "Choose the next simulated drone action by following this exact decision policy. "
+        "Treat goal_side 'right or straight ahead' as right. Only front_center determines "
+        "which branch to use.\n"
+        "1. If front_center is obstacle, ignore all side sensors and heading magnitude. "
+        "Use visual_avoidance_advice: left means yaw_left, right means yaw_right, "
+        "both sides possible means turn toward goal_side.\n"
+        "2. If front_center is clear, ignore visual advice. If absolute_heading_error is "
+        "less than 25 degrees, choose forward. Otherwise turn toward goal_side ONLY if "
+        "both sensors on the goal side are clear (left_sensor and front_left for left, "
+        "right_sensor and front_right for right). If either is blocked, choose forward.\n"
+        "3. FINAL OVERRIDE for both branches: if the proposed turn is opposite to "
+        "previous_action, replace it with forward. Consecutive same-direction turns are allowed."
+    ),
+    "criteria": {
+        "forward": (
+            "Go straight if the rule proposes reversing the previous turn, OR if front_center "
+            "is clear AND (the heading error is below 25 degrees OR the goal side is blocked). "
+            "Always use forward if neither turn qualifies."
+        ),
+        "yaw_left": (
+            "Allowed only if previous_action is NOT yaw_right AND one condition holds: "
+            "(A) front_center is obstacle AND (advice is left OR advice is both with a left goal), "
+            "OR (B) front_center is clear, goal is left, error is at least 25 degrees, "
+            "left_sensor and front_left are both clear."
+        ),
+        "yaw_right": (
+            "Allowed only if previous_action is NOT yaw_left AND one condition holds: "
+            "(A) front_center is obstacle AND (advice is right OR advice is both with a right goal), "
+            "OR (B) front_center is clear, goal is right, error is at least 25 degrees, "
+            "right_sensor and front_right are both clear."
+        ),
+    },
+}
+
+
 def describe(bits):
     """Expand the one-hot and Boolean features into words, without the raw angle or label."""
     advice = ("no advice", "left", "right", "both sides possible")
@@ -43,17 +84,17 @@ def describe(bits):
     return dict(zip(SETUP["fields"], values, strict=True))
 
 
-def payload(bits):
+def payload(bits, setup=SETUP):
     return {
-        "model": SETUP["model"],
+        "model": setup["model"],
         "state": json.dumps(describe(bits)),
-        "questions": {"action": {"type": "choice", "instructions": SETUP["instructions"],
-                                 "criteria": SETUP["criteria"]}},
+        "questions": {"action": {"type": "choice", "instructions": setup["instructions"],
+                                 "criteria": setup["criteria"]}},
     }
 
 
-def ask(bits, key):
-    data, elapsed = post_openrouter("alpha/decisions", payload(bits), key)
+def ask(bits, key, setup=SETUP):
+    data, elapsed = post_openrouter("alpha/decisions", payload(bits, setup), key)
     answer = data["answers"]["action"]
     return {
         "model": data["model"], "choice": answer["choice"],
@@ -67,20 +108,20 @@ def state_keys(x):
     return ["".join(map(str, row)) for row in x.int().tolist()]
 
 
-def collect(keys, dest, key, workers):
+def collect(keys, dest, key, workers, setup=SETUP):
     """Cache successful responses. A stopped run can continue with the same experiment."""
     states = sorted(set(keys))
     dest.parent.mkdir(exist_ok=True, parents=True)
     report = (json.loads(dest.read_text()) if dest.exists()
-              else {"setup": SETUP, "responses": {}})
-    if report["setup"] != SETUP:
+              else {"setup": setup, "responses": {}})
+    if report["setup"] != setup:
         raise ValueError("Pick a new output file for a different experiment")
     answers = report["responses"]
     pending = [s for s in states if s not in answers]
     print(f"{len(states)} states, {len(pending)} requests remaining", flush=True)
 
     def query(state):
-        return ask([int(b) for b in state], key)
+        return ask([int(b) for b in state], key, setup)
 
     def save():
         temp = dest.with_suffix(".tmp")
@@ -144,11 +185,39 @@ def score(x, y, report):
     }
 
 
+def paired_results(keys, y, baseline, guided, rows, tolerance):
+    """Only after inference, compare the two cached choices and the executable rules."""
+    counts = Counter()
+    deviations = Counter()
+    for key, label, row in zip(keys, y.tolist(), rows, strict=True):
+        before = baseline["responses"][key]["choice"]
+        after = guided["responses"][key]["choice"]
+        truth = nav.ACTIONS[label]
+        expected = nav.ACTIONS[nav.rule_based(row, tolerance)]
+        counts[before == truth, after == truth] += 1
+        counts["rule_hits"] += expected == truth
+        if after != expected:
+            deviations[key] += 1
+            previous = nav.ACTIONS[int(row["prev_action"])]
+            counts["immediate_reversals"] += (previous, after) in (
+                ("yaw_right", "yaw_left"), ("yaw_left", "yaw_right"))
+    return {
+        "baseline": "Published goal-only Jev responses, same states and row weights",
+        "wrong_to_correct": counts[False, True], "correct_to_wrong": counts[True, False],
+        "both_correct": counts[True, True], "both_wrong": counts[False, False],
+        "rule_matches_labels": counts["rule_hits"],
+        "disagreements_with_executable_rule": sum(deviations.values()),
+        "immediate_reversals": counts["immediate_reversals"],
+        "disagreement_rows_by_state": dict(deviations.most_common()),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=Path(".cache/upstream"))
     parser.add_argument("--live", action="store_true", help="Bill OpenRouter once per uncached state")
     parser.add_argument("--answers", type=Path, help="Cached answers or resumable live output")
+    parser.add_argument("--rules", action="store_true", help="Give Jev the upstream decision policy")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--output", type=Path, help="Write the score report as JSON")
     args = parser.parse_args()
@@ -157,14 +226,24 @@ def main():
     if yaw != 25:
         raise ValueError("The prompt describes the upstream 25-degree heading threshold")
     keys = state_keys(x)
+    setup = RULES if args.rules else SETUP
+    filename = "jev_rules_answers.json" if args.rules else "jev_answers.json"
     if args.live:
         key = os.environ.get("OPENROUTER_API_KEY")
         if not key:
             parser.error("Set OPENROUTER_API_KEY for live inference")
-        report = collect(keys, args.answers or Path(".cache/jev_answers.json"), key, args.workers)
+        report = collect(keys, args.answers or (Path(".cache") / filename), key, args.workers, setup)
     else:
-        report = json.loads((args.answers or Path("results/jev_answers.json")).read_text())
-    result = json.dumps(score(x, y, report), indent=2, allow_nan=False)
+        report = json.loads((args.answers or (Path("results") / filename)).read_text())
+    if report["setup"] != setup:
+        parser.error("Saved answers do not match the selected prompt. Check --rules and --answers.")
+    metrics = score(x, y, report)
+    if args.rules:
+        metrics["scope"] = "Zero-shot Jev with explicit policy, original visual feedback retained."
+        previous = json.loads(Path("results/jev_answers.json").read_text())
+        metrics["paired"] = paired_results(
+            keys, y, previous, report, nav.read_rows(args.upstream), math.radians(yaw))
+    result = json.dumps(metrics, indent=2, allow_nan=False)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(result + "\n")
