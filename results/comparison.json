@@ -1,0 +1,645 @@
+{
+  "setup": {
+    "requested_models": {
+      "jev": "typesafe/jev-1.14",
+      "deepseek": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    "question": "This is a front-facing grayscale depth map. Darker means nearer. Compare open space on the left and right at mid-height. Which side offers more clearance around nearby obstacles?",
+    "options": {
+      "left": "The left side is clearer.",
+      "right": "The right side is clearer.",
+      "both": "Both sides have roughly equal clearance."
+    },
+    "input": "12 logged grayscale JPEGs at 2x bilinear scale, their mirrors, 6 synthetic controls"
+  },
+  "responses": {
+    "log/0": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 2.182,
+        "cost_usd": 3.4314e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.32,
+          "right": 0.43,
+          "both": 0.25
+        },
+        "confidence": 0.14
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.037,
+        "cost_usd": 2.94e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/0": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.594,
+        "cost_usd": 2.025e-05,
+        "direction": "left"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.357,
+        "cost_usd": 3.4356e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.41,
+          "right": 0.32,
+          "both": 0.27
+        },
+        "confidence": 0.11
+      }
+    },
+    "log/1": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.842,
+        "cost_usd": 3.4272e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.42,
+          "right": 0.31,
+          "both": 0.27
+        },
+        "confidence": 0.13
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.615,
+        "cost_usd": 2.6765e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/1": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.094,
+        "cost_usd": 9.21e-05,
+        "direction": "left"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 2.25,
+        "cost_usd": 3.4314e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.43,
+          "right": 0.42,
+          "both": 0.15
+        },
+        "confidence": 0.14
+      }
+    },
+    "log/2": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.74,
+        "cost_usd": 3.4356e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.92,
+          "right": 0.06,
+          "both": 0.02
+        },
+        "confidence": 0.88
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.674,
+        "cost_usd": 2.025e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/2": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.555,
+        "cost_usd": 5.582e-05,
+        "direction": "left"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 2.997,
+        "cost_usd": 3.4398e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.1,
+          "right": 0.82,
+          "both": 0.08
+        },
+        "confidence": 0.73
+      }
+    },
+    "log/3": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.813,
+        "cost_usd": 3.444e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.74,
+          "right": 0.17,
+          "both": 0.09
+        },
+        "confidence": 0.61
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.652,
+        "cost_usd": 2.94e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/3": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.504,
+        "cost_usd": 2.655e-05,
+        "direction": "left"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.78,
+        "cost_usd": 3.4314e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.17,
+          "right": 0.7,
+          "both": 0.13
+        },
+        "confidence": 0.55
+      }
+    },
+    "log/4": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.809,
+        "cost_usd": 3.4314e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.81,
+          "right": 0.14,
+          "both": 0.05
+        },
+        "confidence": 0.72
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.485,
+        "cost_usd": 6.797e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/4": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.229,
+        "cost_usd": 5.582e-05,
+        "direction": "right"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.795,
+        "cost_usd": 3.4314e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.15,
+          "right": 0.81,
+          "both": 0.04
+        },
+        "confidence": 0.72
+      }
+    },
+    "log/5": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.736,
+        "cost_usd": 3.423e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.98,
+          "right": 0.02,
+          "both": 0
+        },
+        "confidence": 0.97
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.465,
+        "cost_usd": 2.3498e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/5": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.436,
+        "cost_usd": 5.21244e-05,
+        "direction": "right"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.755,
+        "cost_usd": 3.4356e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.04,
+          "right": 0.94,
+          "both": 0.02
+        },
+        "confidence": 0.91
+      }
+    },
+    "log/6": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.815,
+        "cost_usd": 3.4272e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.97,
+          "right": 0.02,
+          "both": 0.01
+        },
+        "confidence": 0.96
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.055,
+        "cost_usd": 2.655e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/6": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.568,
+        "cost_usd": 1.4445e-05,
+        "direction": "right"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.872,
+        "cost_usd": 3.4482e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.04,
+          "right": 0.93,
+          "both": 0.03
+        },
+        "confidence": 0.89
+      }
+    },
+    "log/7": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 2.102,
+        "cost_usd": 3.4314e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.58,
+          "right": 0.35,
+          "both": 0.07
+        },
+        "confidence": 0.37
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.833,
+        "cost_usd": 3.684e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/7": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.316,
+        "cost_usd": 6.3682e-05,
+        "direction": "right"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.801,
+        "cost_usd": 3.4314e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.54,
+          "right": 0.4,
+          "both": 0.06
+        },
+        "confidence": 0.31
+      }
+    },
+    "log/8": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 2.348,
+        "cost_usd": 3.423e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.88,
+          "right": 0.1,
+          "both": 0.02
+        },
+        "confidence": 0.82
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.3,
+        "cost_usd": 2.025e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/8": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.741,
+        "cost_usd": 2.025e-05,
+        "direction": "left"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.886,
+        "cost_usd": 3.423e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.32,
+          "right": 0.64,
+          "both": 0.04
+        },
+        "confidence": 0.46
+      }
+    },
+    "log/9": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.934,
+        "cost_usd": 3.423e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.94,
+          "right": 0.05,
+          "both": 0.01
+        },
+        "confidence": 0.91
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.734,
+        "cost_usd": 6.797e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/9": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.91,
+        "cost_usd": 2.94e-05,
+        "direction": "right"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.747,
+        "cost_usd": 3.4314e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.06,
+          "right": 0.93,
+          "both": 0.01
+        },
+        "confidence": 0.89
+      }
+    },
+    "log/10": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.894,
+        "cost_usd": 3.4398e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.54,
+          "right": 0.38,
+          "both": 0.08
+        },
+        "confidence": 0.31
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.934,
+        "cost_usd": 5.582e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/10": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.727,
+        "cost_usd": 6.3682e-05,
+        "direction": "right"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.797,
+        "cost_usd": 3.4146e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.23,
+          "right": 0.69,
+          "both": 0.08
+        },
+        "confidence": 0.53
+      }
+    },
+    "log/11": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.365,
+        "cost_usd": 3.4398e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.32,
+          "right": 0.64,
+          "both": 0.04
+        },
+        "confidence": 0.46
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.94,
+        "cost_usd": 3.684e-05,
+        "direction": "left"
+      }
+    },
+    "mirror/11": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.23,
+        "cost_usd": 2.1517e-05,
+        "direction": "left"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.937,
+        "cost_usd": 3.4272e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.34,
+          "right": 0.57,
+          "both": 0.09
+        },
+        "confidence": 0.35
+      }
+    },
+    "control/48/right": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.718,
+        "cost_usd": 3.4314e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.01,
+          "right": 0.99,
+          "both": 0
+        },
+        "confidence": 0.98
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.43,
+        "cost_usd": 3.684e-05,
+        "direction": "right"
+      }
+    },
+    "control/48/left": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 3.634,
+        "cost_usd": 2.1517e-05,
+        "direction": "left"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.315,
+        "cost_usd": 3.4272e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.97,
+          "right": 0.02,
+          "both": 0.01
+        },
+        "confidence": 0.96
+      }
+    },
+    "control/48/both": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.716,
+        "cost_usd": 3.423e-05,
+        "direction": "both",
+        "probabilities": {
+          "left": 0.02,
+          "right": 0.03,
+          "both": 0.95
+        },
+        "confidence": 0.92
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.809,
+        "cost_usd": 9.21e-05,
+        "direction": "both"
+      }
+    },
+    "control/88/right": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 2.415,
+        "cost_usd": 5.21244e-05,
+        "direction": "right"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.307,
+        "cost_usd": 3.4272e-05,
+        "direction": "right",
+        "probabilities": {
+          "left": 0.01,
+          "right": 0.99,
+          "both": 0
+        },
+        "confidence": 0.98
+      }
+    },
+    "control/88/left": {
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.251,
+        "cost_usd": 3.4398e-05,
+        "direction": "left",
+        "probabilities": {
+          "left": 0.99,
+          "right": 0.01,
+          "both": 0
+        },
+        "confidence": 0.98
+      },
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.673,
+        "cost_usd": 2.655e-05,
+        "direction": "left"
+      }
+    },
+    "control/88/both": {
+      "deepseek": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "seconds": 1.447,
+        "cost_usd": 2.6765e-05,
+        "direction": "both"
+      },
+      "jev": {
+        "model": "typesafe/jev-1.14-20261014",
+        "seconds": 1.755,
+        "cost_usd": 3.444e-05,
+        "direction": "both",
+        "probabilities": {
+          "left": 0.04,
+          "right": 0.07,
+          "both": 0.89
+        },
+        "confidence": 0.83
+      }
+    }
+  },
+  "summary": {
+    "jev": {
+      "directions_original": {
+        "right": 2,
+        "left": 10
+      },
+      "mirror_consistent": 9,
+      "directional_originals": 12,
+      "directional_flips": 9,
+      "controls_correct": 6,
+      "calls": 30,
+      "median_wall_seconds": 1.799,
+      "reported_cost_usd": 0.001029504
+    },
+    "deepseek": {
+      "directions_original": {
+        "left": 12
+      },
+      "mirror_consistent": 6,
+      "directional_originals": 12,
+      "directional_flips": 6,
+      "controls_correct": 6,
+      "calls": 30,
+      "median_wall_seconds": 1.8715,
+      "reported_cost_usd": 0.0012130898
+    },
+    "agreement_on_originals": 10
+  }
+}

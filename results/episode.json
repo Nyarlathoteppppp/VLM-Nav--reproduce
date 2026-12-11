@@ -1,0 +1,300 @@
+{
+  "episode": "episode_1",
+  "frames": 12,
+  "scope": "Fixed observations, predicted previous action initialized to forward. No simulator or action labels.",
+  "thresholds": {
+    "front_raw_gt": 8.0,
+    "side_m_lt": 6.0,
+    "goal_m_lt": 3
+  },
+  "initial_distance_m": 100.4987562112089,
+  "last_distance_m": 93.3674283066219,
+  "min_distance_m": 88.69110584602434,
+  "frames_inside_goal": 0,
+  "logged_collision_rows": 0,
+  "max_front_patch_mean": 2.9251937866210938,
+  "vlm_trigger_frames": [],
+  "stopped_for_missing_feedback_at": null,
+  "predicted_counts": {
+    "forward": 2,
+    "yaw_right": 10
+  },
+  "steps": [
+    {
+      "frame": 0,
+      "position": [
+        0.0,
+        10.0
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 100.4987562112089,
+      "angle": 0.1,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "forward",
+      "prediction": "forward"
+    },
+    {
+      "frame": 1,
+      "position": [
+        10.013587,
+        10.0
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 90.54034749550374,
+      "angle": 0.11,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "forward",
+      "prediction": "forward"
+    },
+    {
+      "frame": 2,
+      "position": [
+        11.8712616,
+        10.02815342
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 88.69110584602434,
+      "angle": 0.45,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "forward",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 3,
+      "position": [
+        11.53721428,
+        10.14958954
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 89.0095222073072,
+      "angle": 0.9,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 4,
+      "position": [
+        11.541152,
+        10.07189751
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 89.01424048172882,
+      "angle": 1.37,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 5,
+      "position": [
+        11.5544281,
+        10.06533051
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 89.00178001924235,
+      "angle": 1.84,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 6,
+      "position": [
+        11.55714893,
+        10.06402874
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 88.99922151496465,
+      "angle": 1.66,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 7,
+      "position": [
+        13.13216496,
+        0.26661998
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 89.08101397913244,
+      "angle": 1.63,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 8,
+      "position": [
+        16.51874352,
+        -11.68720055
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 89.29277049221545,
+      "angle": 1.77,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 9,
+      "position": [
+        18.95383072,
+        -24.77371025
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 92.59139638494158,
+      "angle": 1.92,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 10,
+      "position": [
+        19.65449333,
+        -27.22912025
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 93.19866008504614,
+      "angle": 1.63,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    },
+    {
+      "frame": 11,
+      "position": [
+        25.03000832,
+        -35.65048981
+      ],
+      "target": [
+        100.0,
+        20.0
+      ],
+      "distance_m": 93.3674283066219,
+      "angle": 1.59,
+      "flags": {
+        "lObjDetected": false,
+        "p1Detected": false,
+        "fObjDetected": false,
+        "p5Detected": false,
+        "rObjDetected": false
+      },
+      "logged_collision": false,
+      "prev_action": "yaw_right",
+      "prediction": "yaw_right"
+    }
+  ]
+}

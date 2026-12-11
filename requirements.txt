@@ -1,0 +1,5 @@
+# Direct dependencies for Python 3.12. All experiments use the CPU.
+numpy==2.5.5
+torch==2.15.0
+torchvision==0.29.2
+opencv-python-headless==5.1.0.95

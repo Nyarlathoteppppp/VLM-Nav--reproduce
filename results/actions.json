@@ -1,0 +1,189 @@
+{
+  "scope": "Force front flag on each logged frame separately. No propagation of forced actions.",
+  "changed_between_models": [
+    0,
+    11
+  ],
+  "steps": [
+    {
+      "frame": 0,
+      "prev_action": "forward",
+      "normal": "forward",
+      "jev": {
+        "feedback": "right",
+        "action": "yaw_right",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "yaw_left",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 1,
+      "prev_action": "forward",
+      "normal": "forward",
+      "jev": {
+        "feedback": "left",
+        "action": "yaw_left",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "yaw_left",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 2,
+      "prev_action": "forward",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "yaw_left",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "yaw_left",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 3,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 4,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 5,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 6,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 7,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 8,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 9,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 10,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    },
+    {
+      "frame": 11,
+      "prev_action": "yaw_right",
+      "normal": "yaw_right",
+      "jev": {
+        "feedback": "right",
+        "action": "yaw_right",
+        "input_in_training_table": true
+      },
+      "deepseek": {
+        "feedback": "left",
+        "action": "forward",
+        "input_in_training_table": true
+      }
+    }
+  ]
+}

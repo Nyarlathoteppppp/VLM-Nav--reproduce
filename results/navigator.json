@@ -1,0 +1,1488 @@
+{
+  "settings": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 100,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "yaw_threshold_degrees": 25.0,
+    "actions": [
+      "forward",
+      "yaw_left",
+      "yaw_right"
+    ],
+    "std": "population",
+    "grouping": {
+      "row": "random rows",
+      "state": "14 bits",
+      "state10": "10 non-feedback bits"
+    },
+    "best": "minimum mean of validation batch losses; first epoch on ties"
+  },
+  "data": {
+    "rows": 10000,
+    "states": 746,
+    "states_with_conflicting_labels": 3,
+    "max_correct_for_deterministic_14_bit_mapping": 9997,
+    "states_without_feedback": 384,
+    "states_with_conflicting_labels_without_feedback": 188,
+    "max_correct_for_deterministic_10_bit_mapping": 8400,
+    "action_counts": [
+      6060,
+      1995,
+      1945
+    ],
+    "feedback_counts": {
+      "none": 5046,
+      "left": 1640,
+      "right": 1619,
+      "both": 1695
+    }
+  },
+  "rule_with_recorded_feedback": {
+    "correct": 9997,
+    "accuracy": 0.9997,
+    "macro_f1": 0.9996646321589706,
+    "confusion": [
+      [
+        6060,
+        0,
+        0
+      ],
+      [
+        2,
+        1993,
+        0
+      ],
+      [
+        1,
+        0,
+        1944
+      ]
+    ]
+  },
+  "checkpoint": {
+    "parameters": 563,
+    "all_rows": {
+      "correct": 9997,
+      "accuracy": 0.9997,
+      "macro_f1": 0.9996646321589706,
+      "confusion": [
+        [
+          6060,
+          0,
+          0
+        ],
+        [
+          2,
+          1993,
+          0
+        ],
+        [
+          1,
+          0,
+          1944
+        ]
+      ]
+    },
+    "disagreement_row_indices": [
+      3291,
+      3808,
+      4694
+    ],
+    "disagreements_with_rule": 0,
+    "swap_left_right": {
+      "directional_rows": 3259,
+      "paired_rows": 3223,
+      "original_correct": 3223,
+      "swapped_correct_vs_original_labels": 0,
+      "prediction_changes": 3223
+    }
+  },
+  "experiments": {
+    "row/full": {
+      "summary": {
+        "best": {
+          "accuracy": {
+            "mean": 0.9994999999999999,
+            "std": 0.0
+          },
+          "macro_f1": {
+            "mean": 0.9994295092634474,
+            "std": 1.6267177708197833e-05
+          }
+        },
+        "final": {
+          "accuracy": {
+            "mean": 0.9994999999999999,
+            "std": 0.0
+          },
+          "macro_f1": {
+            "mean": 0.9994295092634474,
+            "std": 1.6267177708197833e-05
+          }
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "train_rows": 8000,
+          "val_rows": 2000,
+          "conflicting_states_in_val": 3,
+          "overlap_original": {
+            "train_states": 724,
+            "val_states": 542,
+            "shared_states": 520,
+            "seen_val_rows": 1971,
+            "seen_val_fraction": 0.9855
+          },
+          "overlap_effective": {
+            "train_states": 724,
+            "val_states": 542,
+            "shared_states": 520,
+            "seen_val_rows": 1971,
+            "seen_val_fraction": 0.9855
+          },
+          "best": {
+            "epoch": 19,
+            "loss": 0.0031761632106512452,
+            "correct": 1999,
+            "accuracy": 0.9995,
+            "macro_f1": 0.9994065252548232,
+            "confusion": [
+              [
+                1258,
+                0,
+                0
+              ],
+              [
+                0,
+                380,
+                0
+              ],
+              [
+                1,
+                0,
+                361
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.017672991936120718,
+            "correct": 1999,
+            "accuracy": 0.9995,
+            "macro_f1": 0.9994065252548232,
+            "confusion": [
+              [
+                1258,
+                0,
+                0
+              ],
+              [
+                0,
+                380,
+                0
+              ],
+              [
+                1,
+                0,
+                361
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "train_rows": 8000,
+          "val_rows": 2000,
+          "conflicting_states_in_val": 3,
+          "overlap_original": {
+            "train_states": 732,
+            "val_states": 559,
+            "shared_states": 545,
+            "seen_val_rows": 1984,
+            "seen_val_fraction": 0.992
+          },
+          "overlap_effective": {
+            "train_states": 732,
+            "val_states": 559,
+            "shared_states": 545,
+            "seen_val_rows": 1984,
+            "seen_val_fraction": 0.992
+          },
+          "best": {
+            "epoch": 24,
+            "loss": 0.0031773512725651798,
+            "correct": 1999,
+            "accuracy": 0.9995,
+            "macro_f1": 0.999440145045499,
+            "confusion": [
+              [
+                1232,
+                0,
+                0
+              ],
+              [
+                1,
+                392,
+                0
+              ],
+              [
+                0,
+                0,
+                375
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.0069130738377144296,
+            "correct": 1999,
+            "accuracy": 0.9995,
+            "macro_f1": 0.999440145045499,
+            "confusion": [
+              [
+                1232,
+                0,
+                0
+              ],
+              [
+                1,
+                392,
+                0
+              ],
+              [
+                0,
+                0,
+                375
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "train_rows": 8000,
+          "val_rows": 2000,
+          "conflicting_states_in_val": 3,
+          "overlap_original": {
+            "train_states": 733,
+            "val_states": 551,
+            "shared_states": 538,
+            "seen_val_rows": 1983,
+            "seen_val_fraction": 0.9915
+          },
+          "overlap_effective": {
+            "train_states": 733,
+            "val_states": 551,
+            "shared_states": 538,
+            "seen_val_rows": 1983,
+            "seen_val_fraction": 0.9915
+          },
+          "best": {
+            "epoch": 22,
+            "loss": 0.0034473834795270314,
+            "correct": 1999,
+            "accuracy": 0.9995,
+            "macro_f1": 0.9994418574900198,
+            "confusion": [
+              [
+                1228,
+                0,
+                0
+              ],
+              [
+                0,
+                377,
+                0
+              ],
+              [
+                1,
+                0,
+                394
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.010263781663977968,
+            "correct": 1999,
+            "accuracy": 0.9995,
+            "macro_f1": 0.9994418574900198,
+            "confusion": [
+              [
+                1228,
+                0,
+                0
+              ],
+              [
+                0,
+                377,
+                0
+              ],
+              [
+                1,
+                0,
+                394
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "row/no_feedback": {
+      "summary": {
+        "best": {
+          "accuracy": {
+            "mean": 0.8443333333333333,
+            "std": 0.0024944382578492965
+          },
+          "macro_f1": {
+            "mean": 0.7904122984958546,
+            "std": 0.00365136638183802
+          }
+        },
+        "final": {
+          "accuracy": {
+            "mean": 0.8423333333333334,
+            "std": 0.001649915822768616
+          },
+          "macro_f1": {
+            "mean": 0.7889051709183864,
+            "std": 0.0019804166670445702
+          }
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "train_rows": 8000,
+          "val_rows": 2000,
+          "conflicting_states_in_val": 3,
+          "overlap_original": {
+            "train_states": 724,
+            "val_states": 542,
+            "shared_states": 520,
+            "seen_val_rows": 1971,
+            "seen_val_fraction": 0.9855
+          },
+          "overlap_effective": {
+            "train_states": 381,
+            "val_states": 337,
+            "shared_states": 334,
+            "seen_val_rows": 1995,
+            "seen_val_fraction": 0.9975
+          },
+          "best": {
+            "epoch": 32,
+            "loss": 0.30807262895599247,
+            "correct": 1690,
+            "accuracy": 0.845,
+            "macro_f1": 0.787898670940869,
+            "confusion": [
+              [
+                1155,
+                46,
+                57
+              ],
+              [
+                56,
+                280,
+                44
+              ],
+              [
+                54,
+                53,
+                255
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.3117455182567475,
+            "correct": 1689,
+            "accuracy": 0.8445,
+            "macro_f1": 0.787639526721184,
+            "confusion": [
+              [
+                1153,
+                48,
+                57
+              ],
+              [
+                55,
+                281,
+                44
+              ],
+              [
+                54,
+                53,
+                255
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "train_rows": 8000,
+          "val_rows": 2000,
+          "conflicting_states_in_val": 3,
+          "overlap_original": {
+            "train_states": 732,
+            "val_states": 559,
+            "shared_states": 545,
+            "seen_val_rows": 1984,
+            "seen_val_fraction": 0.992
+          },
+          "overlap_effective": {
+            "train_states": 384,
+            "val_states": 343,
+            "shared_states": 343,
+            "seen_val_rows": 2000,
+            "seen_val_fraction": 1.0
+          },
+          "best": {
+            "epoch": 92,
+            "loss": 0.3136615436228495,
+            "correct": 1682,
+            "accuracy": 0.841,
+            "macro_f1": 0.7877627108516116,
+            "confusion": [
+              [
+                1122,
+                55,
+                55
+              ],
+              [
+                53,
+                294,
+                46
+              ],
+              [
+                48,
+                61,
+                266
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.3166574802663591,
+            "correct": 1681,
+            "accuracy": 0.8405,
+            "macro_f1": 0.787374273109692,
+            "confusion": [
+              [
+                1120,
+                55,
+                57
+              ],
+              [
+                53,
+                293,
+                47
+              ],
+              [
+                46,
+                61,
+                268
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "train_rows": 8000,
+          "val_rows": 2000,
+          "conflicting_states_in_val": 3,
+          "overlap_original": {
+            "train_states": 733,
+            "val_states": 551,
+            "shared_states": 538,
+            "seen_val_rows": 1983,
+            "seen_val_fraction": 0.9915
+          },
+          "overlap_effective": {
+            "train_states": 382,
+            "val_states": 343,
+            "shared_states": 341,
+            "seen_val_rows": 1996,
+            "seen_val_fraction": 0.998
+          },
+          "best": {
+            "epoch": 47,
+            "loss": 0.30446511932781767,
+            "correct": 1694,
+            "accuracy": 0.847,
+            "macro_f1": 0.795575513695083,
+            "confusion": [
+              [
+                1128,
+                49,
+                51
+              ],
+              [
+                46,
+                283,
+                48
+              ],
+              [
+                57,
+                55,
+                283
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.31387204996177126,
+            "correct": 1684,
+            "accuracy": 0.842,
+            "macro_f1": 0.7917017129242834,
+            "confusion": [
+              [
+                1114,
+                62,
+                52
+              ],
+              [
+                42,
+                290,
+                45
+              ],
+              [
+                57,
+                58,
+                280
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "state/full": {
+      "summary": {
+        "best": {
+          "accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "macro_f1": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "final": {
+          "accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "macro_f1": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "train_rows": 8253,
+          "val_rows": 1747,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 94,
+            "loss": 2.4453367748058305e-05,
+            "correct": 1747,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1172,
+                0,
+                0
+              ],
+              [
+                0,
+                313,
+                0
+              ],
+              [
+                0,
+                0,
+                262
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 5.015779561290401e-05,
+            "correct": 1747,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1172,
+                0,
+                0
+              ],
+              [
+                0,
+                313,
+                0
+              ],
+              [
+                0,
+                0,
+                262
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "train_rows": 7824,
+          "val_rows": 2176,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 79,
+            "loss": 8.247122494253745e-06,
+            "correct": 2176,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1378,
+                0,
+                0
+              ],
+              [
+                0,
+                523,
+                0
+              ],
+              [
+                0,
+                0,
+                275
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 1.0467686084827138e-05,
+            "correct": 2176,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1378,
+                0,
+                0
+              ],
+              [
+                0,
+                523,
+                0
+              ],
+              [
+                0,
+                0,
+                275
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "train_rows": 7817,
+          "val_rows": 2183,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 76,
+            "loss": 8.576767369458389e-05,
+            "correct": 2183,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1331,
+                0,
+                0
+              ],
+              [
+                0,
+                385,
+                0
+              ],
+              [
+                0,
+                0,
+                467
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.00040278054268088926,
+            "correct": 2183,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1331,
+                0,
+                0
+              ],
+              [
+                0,
+                385,
+                0
+              ],
+              [
+                0,
+                0,
+                467
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "state/no_feedback": {
+      "summary": {
+        "best": {
+          "accuracy": {
+            "mean": 0.8588106039431586,
+            "std": 0.0017514665127820093
+          },
+          "macro_f1": {
+            "mean": 0.8036381020710969,
+            "std": 0.0067571689564336086
+          }
+        },
+        "final": {
+          "accuracy": {
+            "mean": 0.7828004684237021,
+            "std": 0.021133896427803084
+          },
+          "macro_f1": {
+            "mean": 0.7016155405455767,
+            "std": 0.02186499703747262
+          }
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "train_rows": 8253,
+          "val_rows": 1747,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 345,
+            "val_states": 133,
+            "shared_states": 94,
+            "seen_val_rows": 860,
+            "seen_val_fraction": 0.4922724670864339
+          },
+          "best": {
+            "epoch": 14,
+            "loss": 0.3825532067905773,
+            "correct": 1504,
+            "accuracy": 0.86090440755581,
+            "macro_f1": 0.7943590944776017,
+            "confusion": [
+              [
+                1060,
+                36,
+                76
+              ],
+              [
+                29,
+                250,
+                34
+              ],
+              [
+                14,
+                54,
+                194
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.5368773140690544,
+            "correct": 1339,
+            "accuracy": 0.7664567830566685,
+            "macro_f1": 0.68612648470106,
+            "confusion": [
+              [
+                953,
+                79,
+                140
+              ],
+              [
+                40,
+                207,
+                66
+              ],
+              [
+                33,
+                50,
+                179
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "train_rows": 7824,
+          "val_rows": 2176,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 338,
+            "val_states": 125,
+            "shared_states": 79,
+            "seen_val_rows": 904,
+            "seen_val_fraction": 0.41544117647058826
+          },
+          "best": {
+            "epoch": 14,
+            "loss": 0.3922972076517694,
+            "correct": 1864,
+            "accuracy": 0.8566176470588235,
+            "macro_f1": 0.8102559920835715,
+            "confusion": [
+              [
+                1293,
+                51,
+                34
+              ],
+              [
+                136,
+                346,
+                41
+              ],
+              [
+                31,
+                19,
+                225
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.5797428585150662,
+            "correct": 1674,
+            "accuracy": 0.7693014705882353,
+            "macro_f1": 0.6861828381553687,
+            "confusion": [
+              [
+                1209,
+                91,
+                78
+              ],
+              [
+                168,
+                255,
+                100
+              ],
+              [
+                5,
+                60,
+                210
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "train_rows": 7817,
+          "val_rows": 2183,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 596,
+            "val_states": 150,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 339,
+            "val_states": 128,
+            "shared_states": 83,
+            "seen_val_rows": 918,
+            "seen_val_fraction": 0.42052221713238663
+          },
+          "best": {
+            "epoch": 32,
+            "loss": 0.335955417242603,
+            "correct": 1875,
+            "accuracy": 0.858909757214842,
+            "macro_f1": 0.8062992196521176,
+            "confusion": [
+              [
+                1225,
+                35,
+                71
+              ],
+              [
+                48,
+                269,
+                68
+              ],
+              [
+                21,
+                65,
+                381
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.385484904050827,
+            "correct": 1774,
+            "accuracy": 0.8126431516262025,
+            "macro_f1": 0.7325372987803015,
+            "confusion": [
+              [
+                1225,
+                35,
+                71
+              ],
+              [
+                57,
+                264,
+                64
+              ],
+              [
+                21,
+                161,
+                285
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "state10/full": {
+      "summary": {
+        "best": {
+          "accuracy": {
+            "mean": 0.9998140918386317,
+            "std": 0.0002629138431628717
+          },
+          "macro_f1": {
+            "mean": 0.9997955008118509,
+            "std": 0.00028920552537484216
+          }
+        },
+        "final": {
+          "accuracy": {
+            "mean": 0.9998140918386317,
+            "std": 0.0002629138431628717
+          },
+          "macro_f1": {
+            "mean": 0.9997955008118509,
+            "std": 0.00028920552537484216
+          }
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "train_rows": 8207,
+          "val_rows": 1793,
+          "conflicting_states_in_val": 1,
+          "overlap_original": {
+            "train_states": 595,
+            "val_states": 151,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 595,
+            "val_states": 151,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 39,
+            "loss": 0.0037832502692477297,
+            "correct": 1792,
+            "accuracy": 0.9994422755158952,
+            "macro_f1": 0.9993865024355525,
+            "confusion": [
+              [
+                1131,
+                0,
+                0
+              ],
+              [
+                1,
+                357,
+                0
+              ],
+              [
+                0,
+                0,
+                304
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.007034059953059344,
+            "correct": 1792,
+            "accuracy": 0.9994422755158952,
+            "macro_f1": 0.9993865024355525,
+            "confusion": [
+              [
+                1131,
+                0,
+                0
+              ],
+              [
+                1,
+                357,
+                0
+              ],
+              [
+                0,
+                0,
+                304
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "train_rows": 8184,
+          "val_rows": 1816,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 599,
+            "val_states": 147,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 599,
+            "val_states": 147,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 79,
+            "loss": 0.00010231700860043802,
+            "correct": 1816,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1217,
+                0,
+                0
+              ],
+              [
+                0,
+                299,
+                0
+              ],
+              [
+                0,
+                0,
+                300
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.00011630090466097866,
+            "correct": 1816,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1217,
+                0,
+                0
+              ],
+              [
+                0,
+                299,
+                0
+              ],
+              [
+                0,
+                0,
+                300
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "train_rows": 7741,
+          "val_rows": 2259,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 597,
+            "val_states": 149,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 597,
+            "val_states": 149,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 100,
+            "loss": 3.185353634314235e-05,
+            "correct": 2259,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1343,
+                0,
+                0
+              ],
+              [
+                0,
+                341,
+                0
+              ],
+              [
+                0,
+                0,
+                575
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 3.185353634314235e-05,
+            "correct": 2259,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "confusion": [
+              [
+                1343,
+                0,
+                0
+              ],
+              [
+                0,
+                341,
+                0
+              ],
+              [
+                0,
+                0,
+                575
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "state10/no_feedback": {
+      "summary": {
+        "best": {
+          "accuracy": {
+            "mean": 0.8546827193790381,
+            "std": 0.0046799720841592335
+          },
+          "macro_f1": {
+            "mean": 0.7933041607773298,
+            "std": 0.00980235309261671
+          }
+        },
+        "final": {
+          "accuracy": {
+            "mean": 0.8484852868867848,
+            "std": 0.010134809855237072
+          },
+          "macro_f1": {
+            "mean": 0.7868410306452437,
+            "std": 0.010452692523894585
+          }
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "train_rows": 8207,
+          "val_rows": 1793,
+          "conflicting_states_in_val": 1,
+          "overlap_original": {
+            "train_states": 595,
+            "val_states": 151,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 307,
+            "val_states": 77,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 90,
+            "loss": 0.2838151522895746,
+            "correct": 1543,
+            "accuracy": 0.860568878973787,
+            "macro_f1": 0.8016229949857593,
+            "confusion": [
+              [
+                1056,
+                46,
+                29
+              ],
+              [
+                52,
+                253,
+                53
+              ],
+              [
+                19,
+                51,
+                234
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.2900508080135312,
+            "correct": 1543,
+            "accuracy": 0.860568878973787,
+            "macro_f1": 0.8016229949857593,
+            "confusion": [
+              [
+                1056,
+                46,
+                29
+              ],
+              [
+                52,
+                253,
+                53
+              ],
+              [
+                19,
+                51,
+                234
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "train_rows": 8184,
+          "val_rows": 1816,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 599,
+            "val_states": 147,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 307,
+            "val_states": 77,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 61,
+            "loss": 0.2872832124693352,
+            "correct": 1542,
+            "accuracy": 0.8491189427312775,
+            "macro_f1": 0.7795412579888442,
+            "confusion": [
+              [
+                1117,
+                45,
+                55
+              ],
+              [
+                46,
+                241,
+                12
+              ],
+              [
+                64,
+                52,
+                184
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.2881711112302646,
+            "correct": 1542,
+            "accuracy": 0.8491189427312775,
+            "macro_f1": 0.7795412579888442,
+            "confusion": [
+              [
+                1117,
+                45,
+                55
+              ],
+              [
+                46,
+                241,
+                12
+              ],
+              [
+                64,
+                52,
+                184
+              ]
+            ]
+          }
+        },
+        {
+          "seed": 44,
+          "train_rows": 7741,
+          "val_rows": 2259,
+          "conflicting_states_in_val": 0,
+          "overlap_original": {
+            "train_states": 597,
+            "val_states": 149,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "overlap_effective": {
+            "train_states": 307,
+            "val_states": 77,
+            "shared_states": 0,
+            "seen_val_rows": 0,
+            "seen_val_fraction": 0.0
+          },
+          "best": {
+            "epoch": 88,
+            "loss": 0.2974563087795822,
+            "correct": 1930,
+            "accuracy": 0.8543603364320496,
+            "macro_f1": 0.7987482293573861,
+            "confusion": [
+              [
+                1245,
+                5,
+                93
+              ],
+              [
+                57,
+                214,
+                70
+              ],
+              [
+                45,
+                59,
+                471
+              ]
+            ]
+          },
+          "final": {
+            "epoch": 100,
+            "loss": 0.31787600042954295,
+            "correct": 1888,
+            "accuracy": 0.83576803895529,
+            "macro_f1": 0.7793588389611278,
+            "confusion": [
+              [
+                1245,
+                5,
+                93
+              ],
+              [
+                57,
+                214,
+                70
+              ],
+              [
+                87,
+                59,
+                429
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
